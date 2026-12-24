@@ -1,0 +1,69 @@
+PENJELASAN ERROR DAN PENANGANAN APLIKASI PPDB ONLINE
+
+Nama  : GANTI_NAMA
+NPM   : GANTI_NPM
+Mata Kuliah : Pengembangan Aplikasi Berbasis Web
+
+1. TUJUAN PROGRAM
+
+Aplikasi PPDB Online adalah aplikasi pendaftaran siswa baru yang dibuat dengan PHP dan MySQL. Pengguna dapat mengisi formulir pendaftaran, data disimpan ke database, lalu data siswa dapat dilihat, dicari, dan dihapus.
+
+2. JENIS KESALAHAN, PENYEBAB, DAN PENANGANANNYA
+
+A. Variabel PHP tanpa tanda $
+   Contoh kesalahan : sekolah = $_POST['sekolah_asal'];
+   Seharusnya       : $sekolah = $_POST['sekolah_asal'];
+   Penyebab         : PHP mengenali variabel dari tanda $. Tanpa tanda itu, kode dianggap tidak valid sehingga muncul parse error.
+   Penanganan       : menambahkan $ di depan nama variabel dan menulis nama variabel dengan konsisten.
+
+B. Nama file pada redirect salah
+   Contoh kesalahan : header("Location: indek.ph?status=gagal");
+   Seharusnya       : header("Location: index.php?status=gagal");
+   Penyebab         : alamat tujuan tidak ada di server, sehingga browser menampilkan "Not Found".
+   Penanganan       : menyesuaikan nama file tujuan dengan nama file yang sebenarnya.
+
+C. Koneksi database gagal
+   Gejala     : muncul tulisan "Koneksi database gagal" atau "Unknown database 'ppdb_online'".
+   Penyebab   : MySQL di XAMPP belum dinyalakan, nama database atau port salah, atau file ppdb.sql belum diimpor.
+   Penanganan : menyalakan MySQL di XAMPP Control Panel, memeriksa konfigurasi di koneksi.php (server 127.0.0.1, port 3306, database ppdb_online), lalu mengimpor ppdb.sql lewat phpMyAdmin.
+                koneksi.php juga memakai mysqli_report(MYSQLI_REPORT_OFF) dan memeriksa hasil mysqli_connect() agar pesan error dapat ditampilkan dengan jelas.
+
+D. Risiko SQL Injection
+   Penyebab   : query yang langsung menggabungkan input pengguna, misalnya "... VALUES ('$nama')", dapat dimanipulasi oleh input berbahaya.
+   Penanganan : memakai prepared statement (mysqli_prepare dan mysqli_stmt_bind_param) agar input diperlakukan sebagai nilai data, bukan perintah SQL. Cara ini dipakai pada proses simpan, pencarian, dan hapus data.
+
+E. Data formulir tidak divalidasi di server
+   Penyebab   : validasi di browser (required, pattern) bisa dilewati, misalnya dengan mengubah isi formulir atau mengirim data langsung.
+   Penanganan : proses-pendaftaran.php memeriksa ulang panjang nama, format nomor HP (9-14 digit angka), serta nilai jenis kelamin dan agama yang harus ada dalam daftar yang diperbolehkan (in_array). Data yang tidak valid diarahkan ke index.php?status=tidak-valid.
+
+F. Data ditampilkan tanpa pengamanan (XSS)
+   Penyebab   : teks dari pengguna yang berisi tag HTML atau skrip dapat ikut dijalankan oleh browser.
+   Penanganan : seluruh data yang ditampilkan di data-siswa.php dibungkus htmlspecialchars().
+
+G. Notifikasi tidak muncul akibat kesalahan CSS
+   Penyebab   : kurung kurawal pada aturan CSS tidak tertutup, sehingga aturan sesudahnya (misalnya .alert) tidak terbaca.
+   Penanganan : memeriksa kurung kurawal dan memindahkan seluruh CSS ke satu berkas style.css yang dipakai bersama, sehingga lebih mudah diperiksa.
+
+H. Penghapusan data lewat tautan biasa
+   Penyebab   : jika hapus dibuat dengan tautan (metode GET), data bisa terhapus tanpa sengaja, misalnya saat halaman dibuka oleh pengunjung otomatis.
+   Penanganan : tombol Hapus memakai formulir dengan metode POST, disertai konfirmasi JavaScript (confirm), dan id diubah menjadi angka dengan (int).
+
+I. Halaman tidak ditemukan karena lokasi folder atau alamat salah
+   Gejala     : browser menampilkan "Not Found" dari Apache.
+   Penyebab   : folder proyek tidak berada di C:\xampp\htdocs, atau alamat yang diketik tidak sama dengan susunan foldernya (misalnya ada folder tambahan di antaranya).
+   Penanganan : memindahkan folder ke htdocs dan membuka alamat sesuai susunan folder, misalnya http://localhost/NAMA_FOLDER/tugas3/.
+
+
+3. PENERAPAN BEST PRACTICES
+
+- Konfigurasi database dipisah di koneksi.php.
+- CSS dipisah di style.css agar tidak diulang di setiap halaman.
+- Prepared statement dipakai untuk menyimpan, mencari, dan menghapus data.
+- Validasi dilakukan di browser dan di server.
+- htmlspecialchars() dipakai saat menampilkan data.
+- Hasil koneksi dan eksekusi query selalu diperiksa.
+
+
+5. KESIMPULAN
+
+Kesalahan kecil seperti salah ketik, nama file yang tidak sesuai, atau konfigurasi database yang salah dapat membuat aplikasi tidak berjalan. Dengan pemeriksaan kode, pengujian, serta penerapan prepared statement dan validasi, aplikasi menjadi lebih andal dan lebih aman.
