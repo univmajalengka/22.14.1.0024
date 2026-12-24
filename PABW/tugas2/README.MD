@@ -16,7 +16,7 @@ Fitur tambahan: validasi input, petunjuk untuk naik tingkat diskon, dan tabel at
 ## Cara menjalankan
 1. Letakkan folder di `htdocs` (XAMPP).
 2. Jalankan Apache.
-3. Buka `http://localhost/tugas2-v2/diskon.php`.
+3. Buka `http://localhost/tugas2/diskon.php`.
 
 Nama : Vikri Akbar Ardiansyah
 NPM  : 221410024
