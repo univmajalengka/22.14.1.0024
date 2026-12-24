@@ -1,0 +1,52 @@
+/* Warna utama: ubah di sini */
+:root { --krem:#f6f0e4; --hijau:#173f33; --terra:#b65536; }
+html { scroll-behavior: smooth; }
+body { background: var(--krem); color:#26302c; font-family:'Plus Jakarta Sans', sans-serif; line-height:1.7; }
+h1, h2, h3, .navbar-brand { font-family:'Fraunces', serif; }
+section { padding-top:5rem; padding-bottom:5rem; scroll-margin-top:60px; }
+h2 { color:var(--hijau); margin-bottom:1rem; font-size:clamp(1.8rem,4vw,2.6rem); }
+
+.navbar { background:#fffdf8; }
+.navbar-brand { color:var(--hijau); font-size:1.5rem; }
+.nav-link:hover { color:var(--terra); }
+
+/* Hero: foto di belakang, teks di depan */
+.hero { position:relative; min-height:85vh; display:flex; align-items:flex-end; color:#fff; scroll-margin-top:70px; }
+.kolase { position:absolute; inset:0; display:grid; grid-template-columns:1fr 1.4fr 1fr; gap:4px; }
+.kolase img { width:100%; height:100%; min-height:0; object-fit:cover; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(rgba(10,35,28,.25), rgba(10,35,28,.9)); }
+.hero .isi { position:relative; z-index:1; padding-bottom:4rem; }
+.hero h1 { font-size:clamp(2.6rem,7vw,5rem); max-width:12ch; line-height:1.1; }
+.hero p { max-width:36rem; }
+
+.btn-utama { background:var(--terra); color:#fff; }
+.btn-utama:hover, .btn-utama:focus { background:#96432a; color:#fff; }
+
+.kartu { background:#fff; border-radius:14px; overflow:hidden; height:100%; display:flex; flex-direction:column; transition:.3s; }
+.kartu:hover { transform:translateY(-6px); box-shadow:0 16px 30px rgba(23,63,51,.15); }
+.kartu img { width:100%; height:250px; object-fit:cover; }
+.kartu .teks { padding:1.4rem; display:flex; flex-direction:column; flex:1; }
+.kartu .btn { margin-top:auto; align-self:flex-start; }
+.harga { color:var(--terra); font-weight:700; font-size:1.3rem; }
+
+.latar-hijau { background:var(--hijau); }
+.latar-hijau, .latar-hijau h2 { color:var(--krem); }
+.latar-putih { background:#fff; }
+.galeri { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:240px; gap:12px; }
+.galeri button { border:0; padding:0; border-radius:10px; overflow:hidden; background:#355; }
+.kartu img[src$="semarang.jpg"], .kartu img[src$="jakarta.jpg"] { object-position:center 57%; }
+/* Posisi potong foto pribadi agar wajah terlihat */
+.galeri img[src$="semarang.jpg"], .galeri img[src$="jakarta.jpg"] { object-position:center 55%; }
+.galeri img { width:100%; height:100%; object-fit:cover; transition:.4s; }
+.galeri button:hover img { transform:scale(1.05); }
+#fotoBesar { max-height:75vh; object-fit:contain; }
+
+footer { background:#0f2b23; color:var(--krem); padding:2.5rem 0; }
+footer a { color:var(--krem); margin-right:1rem; }
+
+/* Tampilan HP */
+@media (max-width:767px) {
+  .kolase { grid-template-columns:1fr; grid-template-rows:repeat(3,1fr); }
+  .galeri { grid-template-columns:1fr 1fr; grid-auto-rows:160px; }
+  .galeri button:last-child { grid-column:span 2; }
+}
