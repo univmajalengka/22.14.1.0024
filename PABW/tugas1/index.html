@@ -20,6 +20,7 @@
           <a class="nav-link" href="#destinasi">Destinasi</a>
           <a class="nav-link" href="#galeri">Galeri</a>
           <a class="nav-link" href="#paket">Paket Wisata</a>
+          <a class="nav-link" href="#pemesanan">Pemesanan</a>
           <a class="nav-link" href="#video">Video Wisata</a>
           <a class="nav-link" href="#tentang">Tentang</a>
         </div>
@@ -30,9 +31,9 @@
   <!-- HERO: kolase 3 foto + lapisan gelap -->
   <header id="beranda" class="hero">
     <div class="kolase">
-      <img data-foto="taman" alt="Menara di Taman Sari Yogyakarta">
-      <img data-foto="lawang" alt="Gedung Lawang Sewu Semarang">
-      <img data-foto="monas" alt="Monumen Nasional Jakarta">
+      <img data-foto="yogyakarta" alt="Foto di Obelix Sea View">
+      <img data-foto="semarang" alt="Foto di Hotel Ciputra Semarang">
+      <img data-foto="jakarta" alt="Foto di AYANA Midplaza Jakarta">
     </div>
     <div class="container isi">
       <h1>Jelajahi Pesona Tiga Kota</h1>
@@ -57,9 +58,31 @@
     </section>
 
     <section id="paket" class="container">
-      <h2>Paket wisata satu hari</h2>
+      <h2>Paket wisata</h2>
       <p>Harga hanya simulasi tugas kuliah, bukan harga resmi pengelola.</p>
       <div class="row g-4" id="daftarPaket"></div>
+    </section>
+
+    <section id="pemesanan" class="container">
+      <div style="max-width:560px" class="mx-auto">
+      <h2>Form pemesanan tiket wisata</h2>
+      <p>Isi data di bawah, pilih paket, lalu klik Konfirmasi.</p>
+      <form class="bg-white rounded-4 shadow-sm p-4" id="formPesan" novalidate>
+        <label class="form-label" for="nama">Nama</label>
+        <input class="form-control mb-1" id="nama" name="nama" required pattern=".*\S.*"><div class="invalid-feedback">Isi nama kamu.</div>
+        <label class="form-label mt-2" for="kontak">Nomor kontak</label>
+        <input class="form-control mb-1" id="kontak" name="kontak" type="tel" required pattern="(\+62|0)[0-9]{8,13}"><div class="invalid-feedback">Contoh: 081234567890 (tanpa spasi).</div>
+        <label class="form-label mt-2" for="jumlah">Jumlah (kamar untuk hotel, orang untuk tiket)</label>
+        <input class="form-control mb-1" id="jumlah" name="jumlah" type="number" min="1" max="50" step="1" required><div class="invalid-feedback">Isi 1 sampai 50.</div>
+        <label class="form-label mt-2" for="tanggal">Tanggal perjalanan</label>
+        <input class="form-control mb-1" id="tanggal" name="tanggal" type="date" required><div class="invalid-feedback">Pilih hari ini atau sesudahnya.</div>
+        <label class="form-label mt-2" for="pilihan">Paket</label>
+        <select class="form-select" id="pilihan" name="pilihan" required></select>
+        <button class="btn btn-utama w-100 mt-3">Konfirmasi</button>
+        <small class="d-block mt-2">Ini simulasi, data tidak disimpan.</small>
+        <div class="alert alert-success mt-3 d-none" id="hasil" role="status"></div>
+      </form>
+      </div>
     </section>
 
     <section id="video" class="container">
@@ -80,7 +103,7 @@
     <div class="container">
       <p><a href="#beranda">Beranda</a> <a href="#destinasi">Destinasi</a> <a href="#paket">Paket</a> <a href="#tentang">Tentang</a></p>
       <p class="mb-1">Proyek mata kuliah Pengembangan Aplikasi Berbasis Web.</p>
-      <small>Foto: dokumentasi pribadi dan Wikimedia Commons/Wikipedia. <span id="kredit"></span></small>
+      <small>Foto: dokumentasi pribadi.<span id="kredit"></span></small>
     </div>
   </footer>
 
@@ -93,27 +116,6 @@
     </div></div>
   </div>
 
-  <!-- MODAL formulir pemesanan simulasi -->
-  <div class="modal fade" id="modalForm" tabindex="-1" aria-labelledby="judulForm">
-    <div class="modal-dialog"><div class="modal-content">
-      <div class="modal-header"><h3 class="modal-title h5" id="judulForm">Pilih paket (simulasi)</h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
-      <form class="modal-body" id="formPesan" novalidate>
-        <label class="form-label" for="nama">Nama</label>
-        <input class="form-control mb-1" id="nama" required pattern=".*\S.*"><div class="invalid-feedback">Isi nama kamu.</div>
-        <label class="form-label mt-2" for="kontak">Nomor kontak</label>
-        <input class="form-control mb-1" id="kontak" type="tel" required pattern="(\+62|0)[0-9]{8,13}"><div class="invalid-feedback">Contoh: 081234567890 (tanpa spasi).</div>
-        <label class="form-label mt-2" for="jumlah">Jumlah peserta</label>
-        <input class="form-control mb-1" id="jumlah" type="number" min="1" max="50" step="1" required><div class="invalid-feedback">Isi 1 sampai 50.</div>
-        <label class="form-label mt-2" for="tanggal">Tanggal perjalanan</label>
-        <input class="form-control mb-1" id="tanggal" type="date" required><div class="invalid-feedback">Pilih hari ini atau sesudahnya.</div>
-        <label class="form-label mt-2" for="pilihan">Paket</label>
-        <select class="form-select" id="pilihan" required></select>
-        <button class="btn btn-utama w-100 mt-3">Konfirmasi</button>
-        <div class="alert alert-success mt-3 d-none" id="hasil" role="status"></div>
-      </form>
-    </div></div>
-  </div>
-
   <!-- MODAL foto besar -->
   <div class="modal fade" id="modalFoto" tabindex="-1" aria-label="Foto ukuran besar">
     <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content">
@@ -123,6 +125,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

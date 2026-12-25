@@ -1,35 +1,27 @@
-// ===== 1. FOTO: ganti di sini, mis. lawang: "assets/images/lawang.jpg" =====
-const wiki = nama => "https://en.wikipedia.org/wiki/Special:FilePath/" + encodeURIComponent(nama) + "?width=1280";
+// ===== 1. FOTO =====
 const FOTO = {
-  // Foto pribadi (lokal)
   semarang: "assets/images/semarang.jpg",
   yogyakarta: "assets/images/yogyakarta.jpg",
-  jakarta: "assets/images/jakarta.jpg",
-  lawang: wiki("Lawang Sewu Semarang.jpg"),
-  lonceng: wiki("The Bell of Locomotif within the Lawang Sewu Area, Semarang, Central Java, Indonesia.jpg"),
-  taman: wiki("Tower in Taman Sari, 2014-05-19.jpg"),
-  gerbang: wiki("Eastern face of Eastern Gate, Taman Sari, Yogyakarta, 2014-05-07.jpg"),
-  monas: wiki("Jakarta Indonesia National-Monument-02.jpg"),
-  relief: wiki("Relief of Indonesian History, Monas.JPG")
+  jakarta: "assets/images/jakarta.jpg"
 };
 
-// ===== 2. DATA: ubah nama, teks, harga, dan video di sini =====
+// ===== 2. DATA  =====
 const data = [
-  { foto:"lawang", tempat:"Lawang Sewu", kota:"Kota Semarang, Jawa Tengah",
-    desk:"Bekas kantor pusat perusahaan kereta api Hindia Belanda (NIS), terkenal dengan deretan pintu dan jendelanya.",
-    aktivitas:["Menikmati arsitektur","Mengenal sejarah perkeretaapian","Berfoto di lorong"],
-    paket:"Semarang Heritage Walk", harga:125000,
-    jadwal:["08.30 Berkumpul di Lawang Sewu","09.00 Tur sejarah gedung","10.30 Sesi foto arsitektur","12.00 Istirahat makan siang","13.00 Jalan santai sekitar Tugu Muda","15.00 Selesai"] },
-  { foto:"taman", tempat:"Taman Sari", kota:"Kota Yogyakarta, DI Yogyakarta",
-    desk:"Bekas taman kerajaan Kesultanan Yogyakarta yang dibangun pada pertengahan abad ke-18.",
-    aktivitas:["Menyusuri kompleks bersejarah","Menikmati kolam pemandian","Berfoto di gerbang"],
-    paket:"Jogja Heritage Experience", harga:150000,
-    jadwal:["08.30 Berkumpul di Taman Sari","09.00 Tur kolam dan gerbang","10.30 Menyusuri kampung sekitar","12.00 Istirahat makan siang","13.00 Waktu bebas dan berfoto","14.00 Selesai"] },
-  { foto:"monas", tempat:"Monumen Nasional (Monas)", kota:"Jakarta Pusat, DKI Jakarta",
-    desk:"Tugu setinggi 132 meter di Lapangan Merdeka yang mengenang perjuangan kemerdekaan Indonesia.",
-    aktivitas:["Berjalan di kawasan Merdeka","Melihat relief sejarah","Berfoto dengan latar tugu"],
-    paket:"Jakarta Landmark Trip", harga:175000,
-    jadwal:["08.00 Berkumpul di kawasan Monas","08.30 Jalan santai dan foto","09.30 Melihat relief sejarah","10.30 Kunjungan museum (jika buka)","12.00 Istirahat makan siang","13.00 Selesai"] }
+  { foto:"semarang", tempat:"Hotel Ciputra Semarang", kota:"Jl. Simpang Lima No.1, Semarang",
+    desk:"Hotel di kawasan Simpang Lima, pusat Kota Semarang. Kisaran tarif sekitar Rp637.000 - Rp1.290.000 per malam.",
+    aktivitas:["Menginap di pusat kota","Jalan santai di Simpang Lima","Berfoto"],
+    paket:"Semarang City Stay", harga:637000, satuan:"kamar/malam", durasi:"2 hari 1 malam",
+    jadwal:["Hari 1, 14.00 Check-in","16.00 Jalan santai di Simpang Lima","19.00 Makan malam bebas","Hari 2, 07.00 Waktu bebas","12.00 Check-out"] },
+  { foto:"yogyakarta", tempat:"Obelix Sea View", kota:"Purwosari, Gunungkidul, DI Yogyakarta",
+    desk:"Wisata perbukitan dengan panorama Samudra Hindia, pemandangan sunset, spot foto, dan pertunjukan seni.",
+    aktivitas:["Menikmati sunset","Berfoto di sky deck","Menonton pertunjukan sesuai jadwal"],
+    paket:"Jogja Sea View Trip", harga:30000, teksHarga:"Rp30.000 (Sen-Kam) / Rp50.000 (Jum-Min)", satuan:"orang", durasi:"1 hari",
+    jadwal:["13.00 Berkumpul di lokasi","13.30 Berkeliling spot foto","15.00 Istirahat dan makan","17.00 Menikmati sunset","18.30 Selesai"] },
+  { foto:"jakarta", tempat:"AYANA Midplaza Jakarta", kota:"Jl. Jend. Sudirman, Jakarta Pusat",
+    desk:"Hotel di kawasan Sudirman. Kisaran tarif sekitar Rp1.694.208 - Rp3.448.244 per malam.",
+    aktivitas:["Menginap di pusat bisnis Jakarta","Bersantai di hotel","Berfoto"],
+    paket:"Jakarta City Stay", harga:1694208, satuan:"kamar/malam", durasi:"2 hari 1 malam",
+    jadwal:["Hari 1, 14.00 Check-in","16.00 Bersantai di hotel","19.00 Makan malam bebas","Hari 2, 07.00 Waktu bebas","12.00 Check-out"] }
 ];
 
 const $ = id => document.getElementById(id);
@@ -46,8 +38,8 @@ $("daftarDestinasi").innerHTML = data.map((d,i) => kartu(`${gambar(["semarang","
   <button class="btn btn-utama" onclick="detail(${i}, false)">Lihat Detail</button></div>`)).join("");
 
 $("daftarPaket").innerHTML = data.map((d,i) => kartu(`${gambar(d.foto, d.paket)}
-  <div class="teks"><h3 class="h4">${d.paket}</h3><div class="harga">${rupiah(d.harga)}/orang</div>
-  <p>Durasi 1 hari. Jelajah santai ${d.tempat} bersama rombongan.</p>
+  <div class="teks"><h3 class="h4">${d.paket}</h3><div class="harga">${d.teksHarga || rupiah(d.harga)}/${d.satuan}</div>
+  <p>Durasi ${d.durasi} di ${d.tempat}.</p>
   <button class="btn btn-utama" onclick="detail(${i}, true)">Lihat Detail</button></div>`)).join("");
 
 $("daftarVideo").innerHTML = data.map(d => kartu(`${gambar(d.foto, "Thumbnail video " + d.tempat)}
@@ -55,9 +47,7 @@ $("daftarVideo").innerHTML = data.map(d => kartu(`${gambar(d.foto, "Thumbnail vi
   <a class="btn btn-utama" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent("wisata " + d.tempat)}">Cari video di YouTube</a></div>`)).join("");
 
 // [foto, keterangan]
-const galeri = [["semarang","Cerita perjalanan di Semarang"],["yogyakarta","Menikmati pemandangan di Yogyakarta"],["jakarta","Cerita perjalanan di Jakarta"],
-  ["lawang","Menikmati arsitektur Lawang Sewu"],["gerbang","Berfoto di gerbang Taman Sari"],["monas","Menikmati suasana kota di Monas"],
-  ["lonceng","Mengamati koleksi di Lawang Sewu"],["relief","Membaca sejarah lewat relief Monas"],["taman","Berjalan di kawasan Taman Sari"]];
+const galeri = [["semarang","Hotel Ciputra Semarang"],["yogyakarta","Obelix Sea View, Gunungkidul"],["jakarta","AYANA Midplaza Jakarta"]];
 $("daftarGaleri").innerHTML = galeri.map(([f,t]) => `<button onclick="bukaFoto('${f}','${t}')" aria-label="Perbesar: ${t}">${gambar(f,t)}</button>`).join("");
 
 $("kredit").innerHTML = Object.values(FOTO).filter(u => u.startsWith("http")).map((u,i) =>
@@ -79,30 +69,30 @@ function detail(i, isPaket) {
   $("judulDetail").textContent = isPaket ? d.paket : d.tempat;
   $("tombolPilih").parentElement.classList.toggle("d-none", !isPaket);
   $("isiDetail").innerHTML = isPaket ? `
-    <p class="harga">${rupiah(d.harga)}/orang (simulasi)</p><p>Tujuan: ${d.tempat}, ${d.kota}. Durasi: 1 hari.</p>
+    <p class="harga">${d.teksHarga || rupiah(d.harga)}/${d.satuan} (simulasi)</p><p>Tujuan: ${d.tempat}, ${d.kota}. Durasi: ${d.durasi}.</p>
     <h4 class="h6">Perkiraan itinerary</h4>${daftar(d.jadwal)}
     <h4 class="h6">Aktivitas</h4>${daftar(d.aktivitas)}
-    <h4 class="h6">Termasuk</h4>${daftar(["Pendamping perjalanan","Air mineral","Dokumentasi sederhana"])}
-    <h4 class="h6">Tidak termasuk</h4>${daftar(["Tiket masuk","Transportasi ke titik kumpul","Makan siang dan belanja pribadi"])}
+    <h4 class="h6">Termasuk</h4>${daftar(d.satuan === "orang" ? ["Tiket masuk"] : ["Kamar untuk 1 malam"])}
+    <h4 class="h6">Tidak termasuk</h4>${daftar(d.satuan === "orang" ? ["Wahana dan kursi VIP pertunjukan","Transportasi","Makan"] : ["Transportasi","Makan dan belanja pribadi","Layanan tambahan hotel"])}
     <h4 class="h6">Catatan dan ketentuan</h4>${daftar(["Paket dan fasilitas hanya simulasi","Jadwal dapat berubah mengikuti kondisi lokasi","Cek jam buka dan tiket ke pengelola","Pakai alas kaki nyaman"])}`
     : `<p>${d.kota}</p><p>${d.desk}</p><h4 class="h6">Aktivitas</h4>${daftar(d.aktivitas)}`;
   modal("modalDetail").show();
 }
 
-// Tutup detail dulu, baru buka formulir (agar modal tidak bertumpuk)
+// Tombol Pilih Paket: tutup detail, lalu pindah ke form pemesanan
 $("tombolPilih").addEventListener("click", () => {
   $("modalDetail").addEventListener("hidden.bs.modal", () => {
-    const form = $("formPesan");
-    form.reset();
-    form.classList.remove("was-validated");
-    $("hasil").classList.add("d-none");
     $("pilihan").value = terpilih;
-    const t = new Date();
-    $("tanggal").min = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-    modal("modalForm").show();
+    $("hasil").classList.add("d-none");
+    $("pemesanan").scrollIntoView();
+    $("nama").focus({ preventScroll:true });
   }, { once:true });
   modal("modalDetail").hide();
 });
+
+// Tanggal paling awal = hari ini
+const t = new Date();
+$("tanggal").min = new Date(t - t.getTimezoneOffset() * 60000).toISOString().slice(0,10);
 
 // ===== 5. FORMULIR =====
 $("pilihan").innerHTML = data.map((d,i) => `<option value="${i}">${d.paket}</option>`).join("");
@@ -113,9 +103,11 @@ $("formPesan").addEventListener("submit", e => {
   form.classList.add("was-validated");
   if (!form.checkValidity()) return;
   const d = data[$("pilihan").value], n = Number($("jumlah").value);
-  // textContent aman dari input berisi kode HTML
-  $("hasil").textContent = `Simulasi berhasil, ${$("nama").value.trim()}! ${d.paket}, ${n} peserta, tanggal ${$("tanggal").value}. Total ${rupiah(d.harga * n)}. Kontak: ${$("kontak").value}. Tidak ada pesanan sungguhan.`;
-  $("hasil").classList.remove("d-none");
+  // Obelix: Jumat, Sabtu, Minggu Rp50.000
+  const hari = new Date($("tanggal").value + "T00:00").getDay();
+  const harga = d.teksHarga && [0,5,6].includes(hari) ? 50000 : d.harga;
+  $("hasil").textContent = `Simulasi berhasil! ${d.paket}, jumlah ${n}, total ${rupiah(harga * n)}. Tidak ada pesanan sungguhan.`;
+  $("hasil").className = "alert alert-success mt-3";
 });
 
 // Menu HP menutup setelah diklik
