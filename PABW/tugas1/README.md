@@ -13,5 +13,3 @@ Navbar responsif, galeri, paket wisata dengan modal detail, formulir simulasi, d
 ## Cara menjalankan
 Buka `index.html` di browser atau lewat Live Server.
 
-## Catatan
-Pemesanan hanya simulasi. Lanjutannya (PHP dan MySQL) ada di folder `tugas_akhir_capstone`.
