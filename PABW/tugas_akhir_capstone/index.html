@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah Kota — Temukan Cerita di Setiap Perjalanan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- NAVBAR: menempel di atas, jadi hamburger di HP -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#beranda">Jelajah Kota</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="#beranda">Beranda</a>
+          <a class="nav-link" href="#destinasi">Destinasi</a>
+          <a class="nav-link" href="#galeri">Galeri</a>
+          <a class="nav-link" href="#paket">Paket Wisata</a>
+          <a class="nav-link" href="#pemesanan">Pemesanan</a>
+          <a class="nav-link" href="#video">Video Wisata</a>
+          <a class="nav-link" href="#tentang">Tentang</a>
+          <a class="nav-link" href="admin.php">Cek Pesanan</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO: kolase 3 foto + lapisan gelap -->
+  <header id="beranda" class="hero">
+    <div class="kolase">
+      <img data-foto="yogyakarta" alt="Foto di Obelix Sea View">
+      <img data-foto="semarang" alt="Foto di Hotel Ciputra Semarang">
+      <img data-foto="jakarta" alt="Foto di AYANA Midplaza Jakarta">
+    </div>
+    <div class="container isi">
+      <h1>Jelajahi Pesona Tiga Kota</h1>
+      <p>Temukan cerita sejarah, keindahan arsitektur, dan pengalaman baru melalui perjalanan ke Semarang, Yogyakarta, dan Jakarta.</p>
+      <a href="#destinasi" class="btn btn-utama me-2 mb-2">Jelajahi Destinasi</a>
+      <a href="#paket" class="btn btn-outline-light mb-2">Lihat Paket Wisata</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="destinasi" class="container">
+      <h2>Tiga destinasi, tiga cerita</h2>
+      <div class="row g-4" id="daftarDestinasi"></div>
+    </section>
+
+    <section id="galeri" class="latar-hijau">
+      <div class="container">
+        <h2>Galeri perjalanan</h2>
+        <p>Klik foto untuk memperbesar.</p>
+        <div class="galeri" id="daftarGaleri"></div>
+      </div>
+    </section>
+
+    <section id="paket" class="container">
+      <h2>Paket wisata</h2>
+      <p>Harga hanya simulasi tugas kuliah, bukan harga resmi pengelola.</p>
+      <div class="row g-4" id="daftarPaket"></div>
+    </section>
+
+    <section id="pemesanan" class="container">
+      <div style="max-width:560px" class="mx-auto">
+      <h2>Form pemesanan tiket wisata</h2>
+      <p>Isi data di bawah, pilih paket, lalu klik Konfirmasi.</p>
+      <form class="bg-white rounded-4 shadow-sm p-4" id="formPesan" novalidate>
+        <label class="form-label" for="nama">Nama</label>
+        <input class="form-control mb-1" id="nama" name="nama" required pattern=".*\S.*"><div class="invalid-feedback">Isi nama kamu.</div>
+        <label class="form-label mt-2" for="kontak">Nomor kontak</label>
+        <input class="form-control mb-1" id="kontak" name="kontak" type="tel" required pattern="(\+62|0)[0-9]{8,13}"><div class="invalid-feedback">Contoh: 081234567890 (tanpa spasi).</div>
+        <label class="form-label mt-2" for="jumlah">Jumlah (kamar untuk hotel, orang untuk tiket)</label>
+        <input class="form-control mb-1" id="jumlah" name="jumlah" type="number" min="1" max="50" step="1" required><div class="invalid-feedback">Isi 1 sampai 50.</div>
+        <label class="form-label mt-2" for="tanggal">Tanggal perjalanan</label>
+        <input class="form-control mb-1" id="tanggal" name="tanggal" type="date" required><div class="invalid-feedback">Pilih hari ini atau sesudahnya.</div>
+        <label class="form-label mt-2" for="pilihan">Paket</label>
+        <select class="form-select" id="pilihan" name="pilihan" required></select>
+        <button class="btn btn-utama w-100 mt-3">Konfirmasi</button>
+        <small class="d-block mt-2">Data disimpan di database. Ini simulasi, pakai data contoh.</small>
+        <div class="alert alert-success mt-3 d-none" id="hasil" role="status"></div>
+        <a class="btn btn-outline-secondary w-100 mt-2" href="admin.php">Cek Data Pesanan (Edit/Hapus)</a>
+      </form>
+      </div>
+    </section>
+
+    <section id="video" class="container">
+      <h2>Video wisata</h2>
+      <p>Tombol membuka hasil pencarian YouTube di tab baru.</p>
+      <div class="row g-4" id="daftarVideo"></div>
+    </section>
+
+    <section id="tentang" class="latar-putih">
+      <div class="container">
+        <h2>Tentang Jelajah Kota</h2>
+        <p class="lead">Jelajah Kota adalah konsep website promosi wisata yang dibuat sebagai proyek pembelajaran mahasiswa untuk memperkenalkan destinasi di Semarang, Yogyakarta, dan Jakarta.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><a href="#beranda">Beranda</a> <a href="#destinasi">Destinasi</a> <a href="#paket">Paket</a> <a href="#tentang">Tentang</a> <a href="admin.php">Admin</a></p>
+      <p class="mb-1">Proyek mata kuliah Pengembangan Aplikasi Berbasis Web.</p>
+      <small>Foto: dokumentasi pribadi.<span id="kredit"></span></small>
+    </div>
+  </footer>
+
+  <!-- MODAL detail (dipakai destinasi dan paket) -->
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="judulDetail">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><h3 class="modal-title h5" id="judulDetail"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body" id="isiDetail"></div>
+      <div class="modal-footer"><button class="btn btn-utama" id="tombolPilih">Pilih Paket</button></div>
+    </div></div>
+  </div>
+
+  <!-- MODAL foto besar -->
+  <div class="modal fade" id="modalFoto" tabindex="-1" aria-label="Foto ukuran besar">
+    <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><span id="teksFoto"></span><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <img id="fotoBesar" alt="">
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
